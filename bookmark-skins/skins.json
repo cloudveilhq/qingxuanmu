@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "defaultSkin": "origami-crane",
+  "skins": [
+    {
+      "id": "origami-crane",
+      "manifest": "01-origami-crane/skin.json"
+    },
+    {
+      "id": "cyber-origami",
+      "name": "赛博折纸",
+      "manifest": "02-cyber-origami/skin.json"
+    },
+    {
+      "id": "layered-bookmark",
+      "name": "双层书签",
+      "manifest": "03-layered/skin.json"
+    },
+    {
+      "id": "floral-bookmark",
+      "name": "花纹书签",
+      "manifest": "04-floral/skin.json"
+    },
+    {
+      "id": "diagonal-bookmark",
+      "name": "斜切书签",
+      "manifest": "05-diagonal/skin.json"
+    },
+    {
+      "id": "ribbon-bookmark",
+      "name": "缎带书签",
+      "manifest": "06-ribbon/skin.json"
+    },
+    {
+      "id": "hollow-bookmark",
+      "name": "空心书签",
+      "manifest": "07-hollow/skin.json"
+    },
+    {
+      "id": "leaf-bookmark",
+      "name": "叶穗书签",
+      "manifest": "08-leaf/skin.json"
+    },
+    {
+      "id": "lantern-bookmark",
+      "name": "灯笼书签",
+      "manifest": "09-lantern/skin.json"
+    },
+    {
+      "id": "diamond-origami",
+      "name": "菱形折纸",
+      "manifest": "10-diamond-origami/skin.json"
+    },
+    {
+      "id": "crescent-bookmark",
+      "name": "月形书签",
+      "manifest": "11-crescent/skin.json"
+    },
+    {
+      "id": "twin-panel-bookmark",
+      "name": "双片书签",
+      "manifest": "12-twin-panel/skin.json"
+    },
+    {
+      "id": "crystal-bookmark",
+      "name": "晶石书签",
+      "manifest": "13-crystal/skin.json"
+    },
+    {
+      "id": "14-bell",
+      "name": "铃铛·放大版",
+      "manifest": "14-bell/skin.json"
+    },
+    {
+      "id": "fabric-bookmark",
+      "name": "布纹书签",
+      "manifest": "15-fabric/skin.json"
+    },
+    {
+      "id": "minimal-bookmark",
+      "name": "极简书签",
+      "manifest": "16-minimal/skin.json"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "qingxuanmu",
+  "productName": "轻悬幕",
+  "version": "0.1.0",
+  "private": true,
+  "description": "轻悬幕 · Windows 透明记录与无限画布",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "package:portable": "node scripts/package-portable.cjs",
+    "package:installer": "node scripts/package-installer.cjs",
+    "build:desktop-tags": "node scripts/build-desktop-tags.cjs",
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "test:smoke": "node tests/run-electron-smoke.cjs",
+    "preview:ui": "electron preview/main.cjs",
+    "test:preview": "node tests/run-layout-preview.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "42.11.12"
+  },
+  "dependencies": {
+    "docx": "9.14.0"
+  }
+}

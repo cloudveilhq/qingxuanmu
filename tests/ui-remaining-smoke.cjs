@@ -1,0 +1,26 @@
+require('./smoke-timeout.cjs').install();
+const {app,BrowserWindow}=require('electron'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const out=process.env.ACHE_TEST_OUTPUT;if(!out)throw Error('Isolated output required');fs.mkdirSync(out,{recursive:true});
+const data=fs.mkdtempSync(path.join(out,'remaining-data-'));process.env.CANVAS_DATA_DIR=data;process.env.CANVAS_DISABLE_STARTUP='1';process.env.CANVAS_DISABLE_DESKTOP_WAKE='1';
+fs.writeFileSync(path.join(data,'shortcuts.json'),JSON.stringify({...require('../src/shortcut-model').defaults(),global:{note:''}}));
+fs.writeFileSync(path.join(data,'note-guide.json'),JSON.stringify({skipAll:true,seen:{s1:true,s2:true,t1:true,t2:true}}));
+fs.writeFileSync(path.join(data,'sticky-note.json'),JSON.stringify({version:6,activeId:'c',canvases:[{id:'c',title:'剩余事项合成验证',blocks:[{id:'t',x:160,y:200,width:220,text:'原内容保持',fontSize:22}],shapes:[],view:{x:0,y:0,zoom:1}}]}));
+require('../src/main');const wait=ms=>new Promise(r=>setTimeout(r,ms));let win,stage='boot';const checks=[];
+const run=s=>win.webContents.executeJavaScript(s);async function until(f){for(let i=0;i<400;i++){if(await f())return;await wait(20);}throw Error(stage+' timeout');}
+async function esc(){for(const type of ['keyDown','keyUp'])win.webContents.sendInputEvent({type,keyCode:'Escape'});await wait(220);}
+const timer=setTimeout(()=>{console.error(stage+' watchdog');app.exit(1);},70000);
+app.whenReady().then(async()=>{try{
+ await until(()=>{win=BrowserWindow.getAllWindows().find(w=>w.webContents.getURL().endsWith('/note.html'));return win;});await until(()=>run("typeof ready!=='undefined'&&ready&&!locked"));await until(()=>win.isVisible());win.setBounds({x:40,y:40,width:800,height:650});win.focus();await wait(600);
+ const before=await run('JSON.stringify({blocks,shapes})');
+ stage='dialog Esc';await run("document.querySelector('.global-help').showModal()");await wait(240);await esc();assert(await run("!document.querySelector('.global-help').open&&!NoteBookmark.compact"));checks.push(stage);
+ stage='close popover Esc';await run("el('close').click()");await wait(240);assert(await run("el('close-popover').matches(':popover-open')"));await esc();assert(await run("!el('close-popover').matches(':popover-open')&&!NoteBookmark.compact"));assert(await run("el('close-popover').textContent.includes('只关闭选择框')"));checks.push(stage);
+ stage='selection Esc';await run("canvas.focus();selected=new Set(['t']);applyView()");await esc();assert(await run('selected.size===0&&!NoteBookmark.compact'));checks.push(stage);
+ stage='editor Esc';await run("selected=new Set(['t']);input=holders.get('t').querySelector('.rich-text');input.contentEditable='true';input.closest('.text-block').classList.add('editing');input.focus();applyView()");await esc();assert(await run("!NoteBookmark.compact&&!input.isContentEditable"));checks.push(stage);
+ stage='guide Esc';await run("canvas.focus();selected.clear();applyView();NoteGuide.replay()");await esc();assert(await run('!NoteBookmark.compact'));await run("[...document.querySelectorAll('#guide-card button')].find(b=>b.textContent==='全部跳过').click()");checks.push(stage);
+ stage='empty Esc collapses';await run("canvas.focus();selected.clear();setTool('select');applyView()");await esc();await until(()=>run('NoteBookmark.compact&&!NoteBookmark.recovering'));checks.push(stage);await run("noteApi.windowDrag('expand')");await until(()=>run('!NoteBookmark.compact&&!NoteBookmark.recovering'));
+ stage='mini title actions and two islands';await run("selected=new Set(['t']);applyView()");win.setSize(360,420);await wait(300);assert(await run("(()=>{const visible=s=>[...document.querySelectorAll(s)].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height);return visible('.window-actions button').map(n=>n.id).join(',')==='hide'&&visible('.brand').length===1&&visible('.tab').length===1&&visible('.float-island').length===2})()"));fs.writeFileSync(path.join(out,'mini-only-collapse.png'),(await win.webContents.capturePage()).toPNG());
+ await run("el('hide').click()");await until(()=>run('NoteBookmark.compact&&!NoteBookmark.recovering'));await run("noteApi.windowDrag('expand')");await until(()=>run('!NoteBookmark.compact&&!NoteBookmark.recovering'));win.setSize(800,650);await wait(250);assert(await run("el('app-menu').getBoundingClientRect().width>0&&el('close').getBoundingClientRect().width>0&&document.querySelector('.brand').getBoundingClientRect().width>0"));checks.push(stage);
+ assert.equal(await run('JSON.stringify({blocks,shapes})'),before);
+ const skins=await run('NoteBookmarkSkins.list()');assert.equal(skins.length,16);assert(!skins.some(s=>s.id==='classic'));for(const skin of skins){const loaded=await run(`NoteBookmarkSkins.load(${JSON.stringify(skin.id)})`);assert.equal(loaded.layers.length,3);assert(loaded.size.width>0&&loaded.size.height>0);}checks.push('16 ornaments and no rectangle');
+ fs.writeFileSync(path.join(out,'remaining-verification.json'),JSON.stringify({passed:true,checks,data,originalUnchanged:true},null,2));clearTimeout(timer);console.log('UI_REMAINING_PASS');app.exit(0);
+ }catch(e){console.error(stage,e.stack);clearTimeout(timer);app.exit(1);}});

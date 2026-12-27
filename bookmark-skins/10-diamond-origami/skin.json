@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "diamond-origami",
+  "name": "菱形折纸",
+  "canvas": {
+    "width": 824,
+    "height": 1908
+  },
+  "defaultDisplayHeightPx": 180,
+  "compositePreview": "preview.png",
+  "layers": [
+    {
+      "id": "top",
+      "parent": null,
+      "asset": "top.png",
+      "offsetX": 25,
+      "offsetY": 0,
+      "pivot": {
+        "x": 386,
+        "y": 0
+      },
+      "width": 779,
+      "height": 350
+    },
+    {
+      "id": "body",
+      "parent": "top",
+      "asset": "body.png",
+      "offsetX": 72,
+      "offsetY": 350,
+      "pivot": {
+        "x": 340,
+        "y": 0
+      },
+      "width": 710,
+      "height": 760
+    },
+    {
+      "id": "pendant",
+      "parent": "body",
+      "asset": "pendant.png",
+      "offsetX": 82,
+      "offsetY": 1110,
+      "pivot": {
+        "x": 329,
+        "y": 0
+      },
+      "width": 720,
+      "height": 798
+    }
+  ],
+  "notes": "按单款独立生成的高清透明原画沿连接件分层；offset 为完整原画坐标，pivot 为部件内连接点。未进行放大、锐化或程序重绘。现有轻微摆动可复用；大幅独立摆动需要补绘遮挡部分。"
+}

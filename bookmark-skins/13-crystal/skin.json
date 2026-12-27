@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "crystal-bookmark",
+  "name": "晶石书签",
+  "canvas": {
+    "width": 875,
+    "height": 1798
+  },
+  "defaultDisplayHeightPx": 180,
+  "compositePreview": "preview.png",
+  "layers": [
+    {
+      "id": "top",
+      "parent": null,
+      "asset": "top.png",
+      "offsetX": 72,
+      "offsetY": 0,
+      "pivot": {
+        "x": 370,
+        "y": 0
+      },
+      "width": 756,
+      "height": 350
+    },
+    {
+      "id": "body",
+      "parent": "top",
+      "asset": "body.png",
+      "offsetX": 66,
+      "offsetY": 350,
+      "pivot": {
+        "x": 376,
+        "y": 0
+      },
+      "width": 767,
+      "height": 525
+    },
+    {
+      "id": "pendant",
+      "parent": "body",
+      "asset": "pendant.png",
+      "offsetX": 86,
+      "offsetY": 875,
+      "pivot": {
+        "x": 354,
+        "y": 0
+      },
+      "width": 433,
+      "height": 923
+    }
+  ],
+  "notes": "按单款独立生成的高清透明原画沿连接件分层；offset 为完整原画坐标，pivot 为部件内连接点。未进行放大、锐化或程序重绘。现有轻微摆动可复用；大幅独立摆动需要补绘遮挡部分。"
+}

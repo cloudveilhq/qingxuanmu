@@ -1,0 +1,268 @@
+/* Shared interface tokens. Canvas content colors stay outside this file. */
+:root {
+  /* DESIGN.md — dark shell tokens. Existing control tokens remain independent. */
+  --q-bg-canvas-transparent: rgba(40, 42, 48, 0.26);
+  --q-bg-canvas-focus: rgba(22, 24, 32, 0.45);
+  --q-bg-bar: rgba(10, 12, 18, 0.55);
+  --q-bg-control: rgba(255, 255, 255, 0.14);
+  --q-bg-control-hover: rgba(255, 255, 255, 0.15);
+  --q-text-primary: rgba(255, 255, 255, 0.9);
+  --q-text-secondary: rgba(255, 255, 255, 0.7);
+  --q-text-tertiary: rgba(255, 255, 255, 0.5);
+  --q-border-window: 1px solid rgba(255, 255, 255, 0.35);
+  /* Divider color component, independent of the canvas grid. */
+  --q-color-divider: rgba(255, 255, 255, 0.06);
+  --q-border-divider: 1px solid var(--q-color-divider);
+  --q-border-element: 1px solid rgba(255, 255, 255, 0.08);
+  --q-accent: #6CB6FF;
+  --q-border-selected: 1px solid var(--q-accent);
+  --q-blur-canvas: blur(6px) saturate(110%);
+  --q-blur-panel: blur(16px) saturate(150%);
+  --q-shadow-window: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 28px rgba(0, 0, 0, 0.3);
+  --q-shadow-control: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --q-radius-window: 12px;
+  --q-radius-card: 8px;
+  --q-radius-control: 6px;
+  --q-space-sm: 8px;
+  --q-space-md: 16px;
+  --q-space-lg: 24px;
+  --q-space-window: 16px;
+  --q-font-title: 16px;
+  --q-font-body: 13px;
+  --q-font-small: 12px;
+  --q-weight-title: 500;
+  --q-weight-body: 400;
+  --q-weight-small: 400;
+  --q-transition-default: 150ms;
+  --q-transition-max: 300ms;
+  /* Task-specified shell geometry and near-invisible alignment grid. */
+  --q-height-titlebar: 36px;
+  --q-height-statusbar: 28px;
+  --q-toolbar-inset: 12px;
+  --q-grid-spacing: 48px;
+  --q-grid-line-width: 1px;
+  --q-grid-color: rgba(255, 255, 255, 0.025);
+  --q-toolbar-button-bg: rgba(255, 255, 255, 0.08);
+  --q-toolbar-button-active: rgba(255, 255, 255, 0.15);
+  --q-toolbar-button-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  --q-tool-bg: rgba(255, 255, 255, 0.04);
+  --q-tool-hover: rgba(255, 255, 255, 0.10);
+  --q-tool-active: rgba(255, 255, 255, 0.12);
+  --q-tool-text: var(--q-text-primary);
+  --q-tool-border: 1px solid rgba(255, 255, 255, 0.05);
+  --q-tool-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --q-tool-group-bg: rgba(255, 255, 255, 0.03);
+  --q-slider-track: rgba(255, 255, 255, 0.08);
+  --q-slider-ticks: rgba(255, 255, 255, 0.2);
+  --q-slider-fill: rgba(108, 182, 255, 0.8);
+  --q-slider-thumb-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  --q-status-hint: var(--q-text-tertiary);
+  --q-panel-bg: rgba(30, 32, 38, 0.72);
+  --q-panel-border: 1px solid rgba(255, 255, 255, 0.08);
+  --q-panel-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  --q-panel-text: rgba(255, 255, 255, 0.9);
+  --q-panel-divider: rgba(255, 255, 255, 0.06);
+  --q-panel-button: rgba(255, 255, 255, 0.08);
+  --q-panel-button-hover: rgba(255, 255, 255, 0.15);
+  --q-menu-surface: rgba(30, 32, 38, 0.78);
+  --q-menu-border: 1px solid rgba(255, 255, 255, 0.1);
+  --q-menu-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --q-menu-hover: rgba(255, 255, 255, 0.14);
+  --q-node-surface: rgba(30, 32, 38, 0.22);
+  --q-node-border: rgba(255, 255, 255, 0.07);
+  --q-node-foreground: rgba(255, 255, 255, 0.82);
+  --q-node-layer-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  --q-property-surface: rgba(30, 32, 38, 0.55);
+  --q-property-border: 1px solid rgba(255, 255, 255, 0.08);
+  --q-property-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  --q-node-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  --q-node-text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* Glass levels follow the existing appearance selection. */
+html:not([data-theme="light"]) {
+  --q-bg-canvas-transparent: rgba(30, 32, 38, 0.22);
+  --q-blur-canvas: blur(4px) saturate(105%);
+  --q-border-window: 1px solid rgba(255, 255, 255, 0.38);
+  --q-shadow-window: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+html[data-theme="light"] {
+  --q-menu-surface: rgba(255, 255, 255, 0.78);
+  --q-menu-border: 1px solid rgba(0, 0, 0, 0.14);
+  --q-menu-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  --q-menu-hover: rgba(0, 0, 0, 0.07);
+  --q-node-surface: rgba(255, 255, 255, 0.16);
+  --q-node-border: rgba(0, 0, 0, 0.1);
+  --q-node-foreground: rgba(10, 12, 16, 0.88);
+  --q-node-layer-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
+  --q-property-surface: rgba(255, 255, 255, 0.55);
+  --q-property-border: 1px solid rgba(0, 0, 0, 0.11);
+  --q-property-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  --q-panel-bg: rgba(255, 255, 255, 0.72);
+  --q-panel-border: 1px solid rgba(0, 0, 0, 0.1);
+  --q-panel-text: rgba(10, 12, 16, 0.92);
+  --q-panel-divider: rgba(0, 0, 0, 0.1);
+  --q-panel-button: rgba(0, 0, 0, 0.06);
+  --q-panel-button-hover: rgba(0, 0, 0, 0.12);
+  --q-node-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --q-node-text-shadow: 0 0 1px rgba(255, 255, 255, 0.35);
+  --q-tool-bg: rgba(255, 255, 255, 0.12);
+  --q-tool-border: 1px solid rgba(0, 0, 0, 0.12);
+  --q-tool-text: rgba(10, 12, 16, 0.95);
+  --q-tool-hover: rgba(255, 255, 255, 0.18);
+  --q-tool-active: rgba(255, 255, 255, 0.15);
+  --q-tool-group-bg: rgba(255, 255, 255, 0.06);
+  --q-slider-track: rgba(255, 255, 255, 0.06);
+  --q-slider-ticks: rgba(255, 255, 255, 0.15);
+  --q-status-hint: rgba(255, 255, 255, 0.55);
+  --q-toolbar-button-bg: rgba(255, 255, 255, 0.06);
+  --q-toolbar-button-active: rgba(255, 255, 255, 0.13);
+  --q-bg-canvas-transparent: rgba(30, 32, 38, 0.12);
+  --q-bg-bar: rgba(30, 32, 38, 0.20);
+  --q-bg-control: rgba(255, 255, 255, 0.12);
+  --q-blur-canvas: blur(4px) saturate(105%);
+  --q-border-window: 1px solid rgba(255, 255, 255, 0.45);
+  --q-shadow-window: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 20px rgba(0, 0, 0, 0.28);
+}
+
+:root {
+  color-scheme: dark;
+  --bg0: #0B1620;
+  --bg1: #101E2A;
+  --bg2: rgba(22, 40, 56, .97);
+  --bg3: #1D3346;
+  --t1: #E6F1F6;
+  --t2: #A9BFCB;
+  --t3: #6F8796;
+  --acc: #5FD3E6;
+  --acc-s: rgba(95, 211, 230, .16);
+  --acc2: #A79BF0;
+  --ok: #5CCB94;
+  --warn: #E8B45A;
+  --err: #EF6F6F;
+  --line: rgba(150, 200, 220, .14);
+  --line2: rgba(150, 200, 220, .26);
+  --on-acc: #04212A;
+  --hover: rgba(255, 255, 255, .06);
+  --titlebar: #101E2A;
+  --statusbar: #101E2A;
+  --window-bg: linear-gradient(160deg, rgba(16, 30, 42, .94), rgba(11, 22, 32, .92));
+  --dot: rgba(150, 200, 220, .10);
+  --shadow-island: 0 6px 18px rgba(0, 0, 0, .35);
+  --shadow-menu: 0 10px 28px rgba(0, 0, 0, .4);
+  --shadow-window: 0 18px 48px rgba(0, 0, 0, .45), inset 0 1px rgba(255, 255, 255, .05);
+  --r1: 6px;
+  --r2: 10px;
+  --r3: 14px;
+  --disabled: #3E5361;
+  --close-hover: #C4424A;
+  --ui-font: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --ui-size: 13px;
+  --ui-small: 12px;
+  --ui-text: var(--t1);
+  --ui-muted: var(--t3);
+  --ui-icon: var(--t2);
+  --ui-cyan: var(--acc);
+  --ui-purple: var(--acc2);
+  --ui-border: var(--line);
+  --ui-focus: var(--acc);
+  --ui-hover: var(--hover);
+  --ui-pressed: var(--acc-s);
+  --ui-field: var(--bg0);
+  --ui-menu: var(--bg2);
+  --ui-radius: var(--r1);
+  --ui-gap: 8px;
+  --ui-control: 32px;
+  --ui-tool: 32px;
+  --ui-icon-size: 18px;
+  --muted: var(--t3);
+  --cyan: var(--acc);
+  --panel: var(--bg1);
+  --active: var(--acc-s);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg0: #E9F4F6;
+  --bg1: #F6FBFC;
+  --bg2: rgba(255, 255, 255, .98);
+  --bg3: #D6EEF2;
+  --t1: #16242E;
+  --t2: #4A5F6C;
+  --t3: #7D8F9A;
+  --acc: #0B8CA3;
+  --acc-s: rgba(11, 140, 163, .14);
+  --acc2: #7565D6;
+  --ok: #2F9E68;
+  --warn: #B9801E;
+  --err: #D04848;
+  --line: rgba(20, 50, 70, .10);
+  --line2: rgba(20, 50, 70, .20);
+  --on-acc: #FFFFFF;
+  --hover: rgba(20, 50, 70, .06);
+  --titlebar: #E3F2F5;
+  --statusbar: #EEF7F9;
+  --window-bg: linear-gradient(180deg, #E3F2F5 0, #F6FBFC 40px);
+  --dot: rgba(20, 50, 70, .14);
+  --shadow-island: 0 4px 14px rgba(20, 50, 70, .12);
+  --shadow-menu: 0 4px 14px rgba(20, 50, 70, .12);
+  --shadow-window: 0 4px 14px rgba(20, 50, 70, .12);
+  --disabled: #B5C3CB;
+}
+
+/* Media fallback also applies to isolated card and preview renderers. */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg0: #E9F4F6;
+    --bg1: #F6FBFC;
+    --bg2: rgba(255, 255, 255, .98);
+    --bg3: #D6EEF2;
+    --t1: #16242E;
+    --t2: #4A5F6C;
+    --t3: #7D8F9A;
+    --acc: #0B8CA3;
+    --acc-s: rgba(11, 140, 163, .14);
+    --acc2: #7565D6;
+    --ok: #2F9E68;
+    --warn: #B9801E;
+    --err: #D04848;
+    --line: rgba(20, 50, 70, .10);
+    --line2: rgba(20, 50, 70, .20);
+    --on-acc: #FFFFFF;
+    --hover: rgba(20, 50, 70, .06);
+    --titlebar: #E3F2F5;
+    --statusbar: #EEF7F9;
+    --window-bg: linear-gradient(180deg, #E3F2F5 0, #F6FBFC 40px);
+    --dot: rgba(20, 50, 70, .14);
+    --shadow-island: 0 4px 14px rgba(20, 50, 70, .12);
+    --shadow-menu: 0 4px 14px rgba(20, 50, 70, .12);
+    --shadow-window: 0 4px 14px rgba(20, 50, 70, .12);
+    --disabled: #B5C3CB;
+  }
+}
+
+
+:root {
+  --white: #FFFFFF;
+  --scrim: rgba(0,8,16,.24);
+  --desktop-bg: linear-gradient(160deg,rgba(29,51,70,.96),rgba(16,30,42,.95));
+  --desktop-title: #E6F1F6;
+  --desktop-glass: rgba(210,232,242,.20);
+  --desktop-edge: rgba(230,245,255,.5);
+  --desktop-text-shadow: 0 1px 3px rgba(0,0,0,.55);
+  --action-bg: var(--bg3);
+  --action-hover: color-mix(in srgb,var(--bg3),var(--t1) 6%);
+  --action-down: color-mix(in srgb,var(--bg3),var(--bg0) 8%);
+  --action-edge: var(--line2);
+  --action-edge-hover: var(--acc);
+  --action-edge-down: var(--line2);
+  --primary-bg: var(--acc);
+  --primary-hover: color-mix(in srgb,var(--acc),var(--white) 6%);
+  --primary-down: color-mix(in srgb,var(--acc),var(--bg0) 8%);
+}
+
+/* Round-2 bundled OFL font families; aliases also cover isolated renderers. */
+@font-face{font-family:'Noto Sans CJK SC';src:url('../assets/fonts/NotoSansSC-VF.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Noto Serif CJK SC';src:url('../assets/fonts/NotoSerifSC-VF.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+:root{--ui-font:'Noto Sans CJK SC',sans-serif;--canvas-font:'Noto Serif CJK SC',serif}

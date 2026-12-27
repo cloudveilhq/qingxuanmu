@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "cyber-origami",
+  "name": "赛博折纸",
+  "canvas": {
+    "width": 836,
+    "height": 1881
+  },
+  "defaultDisplayHeightPx": 180,
+  "compositePreview": "preview.png",
+  "layers": [
+    {
+      "id": "top",
+      "parent": null,
+      "asset": "top.png",
+      "offsetX": 49,
+      "offsetY": 0,
+      "pivot": {
+        "x": 366,
+        "y": 0
+      },
+      "width": 774,
+      "height": 390
+    },
+    {
+      "id": "body",
+      "parent": "top",
+      "asset": "body.png",
+      "offsetX": 33,
+      "offsetY": 390,
+      "pivot": {
+        "x": 382,
+        "y": 0
+      },
+      "width": 773,
+      "height": 1020
+    },
+    {
+      "id": "pendant",
+      "parent": "body",
+      "asset": "pendant.png",
+      "offsetX": 33,
+      "offsetY": 1410,
+      "pivot": {
+        "x": 394,
+        "y": 0
+      },
+      "width": 652,
+      "height": 471
+    }
+  ],
+  "notes": "按单款独立生成的高清透明原画沿连接件分层；offset 为完整原画坐标，pivot 为部件内连接点。未进行放大、锐化或程序重绘。现有轻微摆动可复用；大幅独立摆动需要补绘遮挡部分。"
+}

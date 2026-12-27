@@ -1,0 +1,36 @@
+/* Top chrome reveals its own panels; the existing transparent .glass is untouched. */
+body{--chrome-title:var(--titlebar);--chrome-tabs:var(--titlebar);--chrome-tools:transparent;--chrome-props:var(--bg2);--chrome-opacity:1;--chrome-rule:var(--line)}
+.titlebar{background:var(--chrome-title)}.tabs-row{background:var(--chrome-tabs)}.main-toolbar.toolbar{background:var(--chrome-tools)}.properties{background:var(--chrome-props)}
+:is(.titlebar,.tabs-row,.main-toolbar,.properties){border-bottom-color:var(--chrome-rule);transition:background-color .16s ease,border-color .16s ease}
+:is(.titlebar,.tabs-row,.main-toolbar,.properties)>*{opacity:var(--chrome-opacity);transition:opacity .16s ease}
+.titlebar::after{opacity:0}
+.tab,.tab[aria-selected=true],.tab[aria-selected=true]:hover{border:1px solid transparent;box-shadow:none}
+.tab[aria-selected=true]{background:var(--acc-s);color:var(--t1)}
+.tab[aria-selected=true]:hover{background:var(--acc-s)}
+
+/* Shared flat menus, including object, fold, canvas management and tool popups. */
+:root{--menu-bg:var(--bg2);--menu-edge:var(--line2);--menu-groove:var(--bg2);--menu-hover:var(--hover)}
+.command-menu{--menu-bg:var(--bg2)}
+.edit-command-menu,.global-command-menu{--menu-bg:var(--bg2)}
+:is(.menu,.command-menu,#object-menu,#mind-expand-menu){
+ position:fixed;inset:auto;margin:0;box-sizing:border-box;width:max-content;min-width:208px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);
+ padding:5px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--t3) var(--menu-bg);
+ background:var(--menu-bg);border:1px solid var(--menu-edge);border-radius:var(--ui-radius);box-shadow:none;backdrop-filter:none;color:var(--ui-text);font:13px var(--ui-font);
+}
+:is(.menu,.command-menu,#object-menu,#mind-expand-menu):popover-open{display:block}
+:is(.menu,.command-menu,#object-menu,#mind-expand-menu) button{
+ display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-width:0;height:33px;min-height:33px;margin:0;padding:0 12px;
+ border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none;text-align:left;white-space:nowrap;overflow-wrap:normal;word-break:normal;font:13px var(--ui-font);color:var(--ui-text);
+}
+:is(.menu,.command-menu,#object-menu,#mind-expand-menu) button:enabled:hover{background:var(--menu-hover);border-color:transparent;color:var(--t1);box-shadow:none}
+:is(.menu,.command-menu,#object-menu,#mind-expand-menu) button:disabled{opacity:.36;cursor:default}
+:is(.menu,.command-menu,#object-menu,#mind-expand-menu) button:focus-visible{outline:1px solid var(--ui-focus);outline-offset:-2px}
+.command-label{white-space:nowrap}.command-shortcut{margin-left:auto;padding-left:20px;color:var(--ui-muted);font:12px Consolas,var(--ui-font);white-space:nowrap}.command-chevron{margin-left:auto;padding-left:18px;color:var(--ui-muted)}
+.command-group{position:relative}.command-group+.command-group,.object-extra>.command-group:first-child{margin-top:17px}
+.command-group+.command-group::before,.object-extra>.command-group:first-child::before{content:'';position:absolute;top:-9px;left:10%;width:80%;height:1px;background:var(--menu-groove);pointer-events:none}
+:is(.menu,.command-menu,#object-menu,#mind-expand-menu) hr{width:80%;height:1px;margin:12px auto;border:0;background:var(--menu-groove);box-shadow:none}
+.menu-heading{padding:5px 12px 8px;color:var(--ui-muted);font-size:12px}
+@media(prefers-reduced-motion:reduce){:is(.titlebar,.tabs-row,.main-toolbar,.properties),:is(.titlebar,.tabs-row,.main-toolbar,.properties)>*{transition:none}}
+.command-icon{width:17px;height:17px;flex:0 0 17px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+#canvas-popover.tab-switch button{height:auto;min-height:40px;padding:8px 10px;border-bottom:1px solid var(--menu-edge)}
+#canvas-popover.tab-switch button:last-of-type{border-bottom:0}

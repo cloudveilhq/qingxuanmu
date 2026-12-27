@@ -1,0 +1,1 @@
+@font-face{font-family:NoteHandwriting;src:url('../assets/fonts/MaShanZheng-Regular.ttf')}html,body{margin:0;padding:0;background:transparent;overflow:hidden}#export-world{position:absolute;inset:0;transform-origin:0 0}#export-world>svg{position:absolute;inset:0;overflow:visible}#export-world>.export-text{position:absolute;z-index:1;transform-origin:0 0}

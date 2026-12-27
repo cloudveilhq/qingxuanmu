@@ -1,0 +1,28 @@
+/* Discrete display/overlay transitions retain the real top-layer popup during
+   exit. Focus and input use native dialog/popover semantics throughout. */
+:root{--popup-duration:180ms;--popup-ease:cubic-bezier(.2,.7,.2,1)}
+:is(dialog,[popover]){
+ transform-origin:var(--popup-origin,center);opacity:0;transform:scale(.975);
+ transition:opacity var(--popup-duration) var(--popup-ease),transform var(--popup-duration) var(--popup-ease),display var(--popup-duration) allow-discrete,overlay var(--popup-duration) allow-discrete;
+}
+:is(dialog[open],[popover]:popover-open){opacity:1;transform:scale(1)}
+@starting-style{:is(dialog[open],[popover]:popover-open){opacity:0;transform:scale(.975)}}
+dialog::backdrop{background:var(--scrim);opacity:0;transition:opacity var(--popup-duration),display var(--popup-duration) allow-discrete,overlay var(--popup-duration) allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+:is(dialog,[popover]):not([open]):not(:popover-open){pointer-events:none}
+dialog{box-sizing:border-box;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin}
+dialog h3{margin:0 0 16px;font-size:15px}dialog p{line-height:1.65;overflow-wrap:anywhere}
+dialog :is(button,select){white-space:nowrap}dialog button{flex-shrink:0;min-width:72px;min-height:30px}
+dialog :is(input:not([type=checkbox]):not([type=radio]),select){min-height:29px}
+dialog input:is([type=checkbox],[type=radio]){flex:0 0 auto;width:16px;height:16px;margin:0}
+dialog hr{border:0;height:1px;width:80%;background:var(--bg0);margin:16px auto}
+@media(prefers-reduced-motion:reduce){:is(dialog,[popover]),dialog::backdrop{transition:none;transform:none}}
+
+.font-list{opacity:1;transform:scale(1);transform-origin:top left;transition:opacity var(--popup-duration) var(--popup-ease),transform var(--popup-duration) var(--popup-ease),display var(--popup-duration) allow-discrete;box-shadow:none}
+.font-list[hidden]{opacity:0;transform:scale(.975);pointer-events:none}
+@starting-style{.font-list:not([hidden]){opacity:0;transform:scale(.975)}}
+.font-option{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#png-dialog,#desktop-tags-dialog){background:var(--bg0);backdrop-filter:none;border-color:var(--line2);border-radius:6px;padding:18px;font:13px var(--ui-font)}
+#desktop-tags-dialog .tag-section-heading{flex-wrap:wrap}#desktop-tags-dialog .tag-recycle{border-top-color:var(--line2)}#desktop-tags-dialog .tag-record{border-bottom-color:var(--line2)}
+@media(prefers-reduced-motion:reduce){.font-list{transition:none;transform:none}}

@@ -1,0 +1,25 @@
+const smokeGuard=require('./smoke-timeout.cjs').install();
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),output=process.env.ACHE_TEST_OUTPUT||path.join(root,'tmp','smoke-'+Date.now());fs.mkdirSync(output,{recursive:true});
+const cases=[["stacking"],["shape-ux"],["desktop-delete"],["desktop-card"],["desktop-tags"],["desktop-tags-native"],["bookmark"],["bookmark-restore"],["png"],["drawing"],["ui"],["transform"],["rich-text"],["features"],["note-editor"],["note-fonts"],["note-copy"],["canvas"],["standalone","CANVAS_PHASE","initial"],["standalone","CANVAS_PHASE","restore"]];
+cases.unshift(['autostart','AUTOSTART_PHASE','bookmark'],['autostart','AUTOSTART_PHASE','fallback']);
+cases.unshift(['quick-note']);
+cases.unshift(['passthrough']);
+cases.unshift(['disclosure']);
+cases.unshift(['bookmark-presence'],['bookmark-motion'],['bookmark-skin'],['canvas-lifecycle'],['mindmap-tidy'],['desktop-recycle'],['desktop-mixed-map'],['line-feedback'],['polyline-close'],['polygon-ui'],['ui-defects'],['chrome-menu'],['five-fixes'],['mindmap-interaction'],['property-controls'],['mindmap'],['mindmap-compat'],['mindmap-export']);
+cases.unshift(['idle-ui'],['mindmap-shared'],['settings-click']);
+cases.unshift(['bookmark-audio-settings','BOOKMARK_AUDIO_PHASE','initial'],['bookmark-audio-settings','BOOKMARK_AUDIO_PHASE','restore']);
+cases.unshift(['bookmark-settings-main']);
+cases.unshift(['bookmark-unified'],['eight-ui'],['notes-cursors-documents'],['docx-enclosures'],['cursor-feedback']);
+cases.unshift(['view-navigation','VIEW_PHASE','initial'],['view-navigation','VIEW_PHASE','restore']);
+cases.unshift(['context-clipboard'],['global-menu'],['clipboard-shortcuts'],['main-alignment'],['compact-properties'],['mindmap-branch-order'],['text-typing']);
+cases.unshift(['close-button','CLOSE_PHASE','initial'],['close-button','CLOSE_PHASE','restore']);
+cases.unshift(['hide-layers'],['more-menu'],['text-toolbar']);
+cases.unshift(['right-click-rules'],['editing-structure'],['layout-rows'],['guide-settings'],['tabs-help']);
+cases.unshift(['uxd-round2'],['desktop-round2'],['uid-round2-visual'],['uid-round2-skins']);
+cases.unshift(['ui-v03'],['desktop-theme'],['ui-remaining'],['edit-menu']);
+const env={...process.env,ACHE_TEST_OUTPUT:output};delete env.ELECTRON_RUN_AS_NODE;
+env.CANVAS_DATA_DIR=fs.mkdtempSync(path.join(root,'tmp','smoke-suite-data-'));
+const chosen=process.argv.slice(2),results=[];
+for(const [name,phaseKey,phase] of cases){if(chosen.length&&!chosen.includes(name))continue;const extra=name==='standalone'?['--settings']:[];const result=spawnSync(require('electron'),[path.join(__dirname,name+'-smoke.cjs'),...extra],{cwd:root,env:{...env,...(name==='note-fonts'?(()=>{const temp=path.join(output,'note-fonts-temp');fs.mkdirSync(temp,{recursive:true});return {TEMP:temp,TMP:temp};})():{}),...(phaseKey?{[phaseKey]:phase}:{})},timeout:smokeGuard.timeout+10000,windowsHide:true,encoding:'utf8',maxBuffer:4*1024*1024});const label=name+(phase?'-'+phase:'');fs.writeFileSync(path.join(output,label+'.stdout.log'),result.stdout||'');fs.writeFileSync(path.join(output,label+'.stderr.log'),result.stderr||'');results.push({name,phase,status:result.status,error:result.error?.message});console.log(label+': '+(result.status===0?'PASS':'FAIL'));if(result.status!==0){console.error(result.stderr||result.error?.message);process.exitCode=1;break;}}
+if(!results.length){console.error('No matching smoke cases');process.exitCode=1;}fs.writeFileSync(path.join(output,'suite-results.json'),JSON.stringify(results,null,2));

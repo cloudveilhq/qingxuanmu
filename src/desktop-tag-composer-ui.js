@@ -1,0 +1,5 @@
+﻿const input=document.getElementById('tag-text'),error=document.getElementById('skin-error'),button=document.getElementById('skin-confirm');let busy=false,composing=false;
+async function run(op){if(busy)return;if(op==='commit'&&!input.value.trim()){input.focus();return;}busy=true;button.disabled=true;input.readOnly=true;try{await window.tagComposer.run(op,input.value);}catch(failure){error.textContent=String(failure.message).replace(/^Error invoking remote method '[^']+': Error: /,'');busy=false;button.disabled=false;input.readOnly=false;input.focus();}}
+input.addEventListener('compositionstart',()=>composing=true);input.addEventListener('compositionend',()=>composing=false);
+document.addEventListener('keydown',event=>{if(composing||event.isComposing||event.keyCode===229)return;if(event.key==='Escape'){event.preventDefault();void run('cancel');}else if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();void run('commit');}});
+document.getElementById('skin-close').onclick=()=>run('cancel');button.onclick=()=>run('commit');input.focus();

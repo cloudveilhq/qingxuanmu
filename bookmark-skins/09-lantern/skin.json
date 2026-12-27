@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "lantern-bookmark",
+  "name": "灯笼书签",
+  "canvas": {
+    "width": 782,
+    "height": 2010
+  },
+  "defaultDisplayHeightPx": 180,
+  "compositePreview": "preview.png",
+  "layers": [
+    {
+      "id": "top",
+      "parent": null,
+      "asset": "top.png",
+      "offsetX": 25,
+      "offsetY": 0,
+      "pivot": {
+        "x": 363,
+        "y": 0
+      },
+      "width": 729,
+      "height": 480
+    },
+    {
+      "id": "body",
+      "parent": "top",
+      "asset": "body.png",
+      "offsetX": 0,
+      "offsetY": 480,
+      "pivot": {
+        "x": 391,
+        "y": 0
+      },
+      "width": 768,
+      "height": 1060
+    },
+    {
+      "id": "pendant",
+      "parent": "body",
+      "asset": "pendant.png",
+      "offsetX": 105,
+      "offsetY": 1540,
+      "pivot": {
+        "x": 286,
+        "y": 0
+      },
+      "width": 626,
+      "height": 470
+    }
+  ],
+  "notes": "按单款独立生成的高清透明原画沿连接件分层；offset 为完整原画坐标，pivot 为部件内连接点。未进行放大、锐化或程序重绘。现有轻微摆动可复用；大幅独立摆动需要补绘遮挡部分。"
+}

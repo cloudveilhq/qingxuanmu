@@ -1,0 +1,13 @@
+#desktop-tags-dialog{box-sizing:border-box;width:min(420px,calc(100vw - 20px));max-height:calc(100vh - 24px);padding:16px;background:var(--bg0);color:var(--t1);border:1px solid var(--line2);border-radius:3px;font:12px 'Microsoft YaHei',sans-serif;overflow:auto;backdrop-filter:blur(16px)}#desktop-tags-dialog h3{font-size:15px;margin:0 0 14px}#desktop-tags-dialog p{line-height:1.6;color:var(--t2)}#desktop-tags-dialog button{width:auto;min-height:27px;padding:3px 8px;margin:3px;border:1px solid var(--line2);font-size:11px}#desktop-tags-dialog .tag-enable{display:flex;align-items:center;gap:8px}#desktop-tags-enable{width:14px;height:14px}#desktop-tags-list>div{border-top:1px solid var(--line2);padding:8px 0}#desktop-tags-list span{display:block;margin-bottom:4px}#desktop-tags-dialog .tag-actions{display:flex;justify-content:flex-end;margin-top:12px}#desktop-tags-dialog::backdrop{background:var(--bg0)}
+#desktop-tags-dialog{width:min(520px,calc(100vw - 24px));font:13px var(--ui-font)}
+#desktop-tags-dialog h4{margin:0;font-size:13px;font-weight:500;color:var(--ui-text)}
+#desktop-tags-dialog .tag-recycle{margin-top:20px;padding-top:16px;border-top:1px solid var(--ui-border)}
+#desktop-tags-dialog .tag-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#desktop-tags-dialog button{margin:0;white-space:nowrap}
+#desktop-tags-dialog .tag-record{padding:10px 0;border-top:0;border-bottom:1px solid var(--ui-border);min-width:0}
+#desktop-tags-dialog .tag-record-name,#desktop-tags-dialog .tag-record-meta{display:block;margin:0 0 6px;overflow-wrap:anywhere}
+#desktop-tags-dialog .tag-record-meta,#desktop-trash-policy{color:var(--ui-muted);font-size:12px}
+#desktop-tags-dialog .tag-row-actions{display:flex;flex-wrap:wrap;gap:8px}
+#desktop-tags-dialog :is(#desktop-tags-list,#desktop-trash-list){margin-top:10px}
+#desktop-tags-dialog .tag-actions{gap:8px}
+.tag-appearance{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px}.tag-appearance select{min-width:140px}

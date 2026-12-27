@@ -1,0 +1,182 @@
+[
+  {
+    "name": "default",
+    "role": "Arrow",
+    "label": "选择",
+    "hotspot": [
+      4,
+      3
+    ]
+  },
+  {
+    "name": "help",
+    "role": "Help",
+    "label": "帮助",
+    "hotspot": [
+      4,
+      3
+    ]
+  },
+  {
+    "name": "progress",
+    "role": "AppStarting",
+    "label": "后台忙碌",
+    "hotspot": [
+      4,
+      3
+    ]
+  },
+  {
+    "name": "wait",
+    "role": "Wait",
+    "label": "等待",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "crosshair",
+    "role": "Crosshair",
+    "label": "精确定位",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "text",
+    "role": "IBeam",
+    "label": "文字定位",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "pen",
+    "role": "NWPen",
+    "label": "手写",
+    "hotspot": [
+      6,
+      27
+    ]
+  },
+  {
+    "name": "not-allowed",
+    "role": "No",
+    "label": "不可操作",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "ns-resize",
+    "role": "SizeNS",
+    "label": "上下缩放",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "ew-resize",
+    "role": "SizeWE",
+    "label": "左右缩放",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "nwse-resize",
+    "role": "SizeNWSE",
+    "label": "左上右下缩放",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "nesw-resize",
+    "role": "SizeNESW",
+    "label": "右上左下缩放",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "move",
+    "role": "SizeAll",
+    "label": "移动对象",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "up-arrow",
+    "role": "UpArrow",
+    "label": "候选选择",
+    "hotspot": [
+      16,
+      3
+    ]
+  },
+  {
+    "name": "pointer",
+    "role": "Hand",
+    "label": "可点击",
+    "hotspot": [
+      14,
+      3
+    ]
+  },
+  {
+    "name": "pin",
+    "role": "Pin",
+    "label": "位置选择",
+    "hotspot": [
+      16,
+      29
+    ]
+  },
+  {
+    "name": "person",
+    "role": "Person",
+    "label": "人员选择",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "grab",
+    "role": null,
+    "label": "平移准备",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "grabbing",
+    "role": null,
+    "label": "正在平移",
+    "hotspot": [
+      16,
+      16
+    ]
+  },
+  {
+    "name": "copy",
+    "role": null,
+    "label": "复制对象",
+    "hotspot": [
+      4,
+      3
+    ]
+  }
+]

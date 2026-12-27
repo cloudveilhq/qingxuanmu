@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "14-bell",
+  "name": "铃铛·放大版",
+  "canvas": {
+    "width": 460,
+    "height": 1790
+  },
+  "defaultDisplayHeightPx": 155,
+  "compositePreview": "preview.png",
+  "layers": [
+    {
+      "id": "top",
+      "asset": "top.png",
+      "offsetX": 99,
+      "offsetY": 0,
+      "width": 262,
+      "height": 615,
+      "pivot": {
+        "x": 131,
+        "y": 0
+      }
+    },
+    {
+      "id": "body",
+      "asset": "body.png",
+      "offsetX": 50,
+      "offsetY": 495,
+      "width": 360,
+      "height": 439,
+      "pivot": {
+        "x": 180,
+        "y": 0
+      }
+    },
+    {
+      "id": "pendant",
+      "asset": "pendant.png",
+      "offsetX": 130,
+      "offsetY": 920,
+      "width": 199,
+      "height": 722,
+      "pivot": {
+        "x": 99,
+        "y": 0
+      }
+    }
+  ],
+  "notes": "源自用户认可的铃铛四栏设计图；图层直接取自各自的透明部件绘制，组合位置为人工配置。新皮肤登记时不要覆盖原有 skins.json。"
+}

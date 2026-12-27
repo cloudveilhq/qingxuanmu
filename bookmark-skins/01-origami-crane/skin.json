@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "origami-crane",
+  "name": "折纸鹤",
+  "canvas": {
+    "width": 905,
+    "height": 1738
+  },
+  "defaultDisplayHeightPx": 140,
+  "compositePreview": "preview.png",
+  "layers": [
+    {
+      "id": "top",
+      "parent": null,
+      "asset": "top.png",
+      "offsetX": 92,
+      "offsetY": 0,
+      "pivot": {
+        "x": 348,
+        "y": 0
+      },
+      "width": 775,
+      "height": 429
+    },
+    {
+      "id": "body",
+      "parent": "top",
+      "asset": "body.png",
+      "offsetX": 37,
+      "offsetY": 429,
+      "pivot": {
+        "x": 403,
+        "y": 0
+      },
+      "width": 823,
+      "height": 672
+    },
+    {
+      "id": "pendant",
+      "parent": "body",
+      "asset": "pendant.png",
+      "offsetX": 72,
+      "offsetY": 1101,
+      "pivot": {
+        "x": 368,
+        "y": 0
+      },
+      "width": 690,
+      "height": 637
+    }
+  ],
+  "notes": "源于透明PNG原画的像素分层。pivot是参考旋转轴；独立大幅摆动前需补画被遮挡的连接部位。"
+}

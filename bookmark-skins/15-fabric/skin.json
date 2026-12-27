@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-bookmark",
+  "name": "布纹书签",
+  "canvas": {
+    "width": 839,
+    "height": 1875
+  },
+  "defaultDisplayHeightPx": 180,
+  "compositePreview": "preview.png",
+  "layers": [
+    {
+      "id": "top",
+      "parent": null,
+      "asset": "top.png",
+      "offsetX": 383,
+      "offsetY": 0,
+      "pivot": {
+        "x": 34,
+        "y": 0
+      },
+      "width": 418,
+      "height": 200
+    },
+    {
+      "id": "body",
+      "parent": "top",
+      "asset": "body.png",
+      "offsetX": 31,
+      "offsetY": 200,
+      "pivot": {
+        "x": 386,
+        "y": 0
+      },
+      "width": 786,
+      "height": 1020
+    },
+    {
+      "id": "pendant",
+      "parent": "body",
+      "asset": "pendant.png",
+      "offsetX": 65,
+      "offsetY": 1220,
+      "pivot": {
+        "x": 354,
+        "y": 0
+      },
+      "width": 716,
+      "height": 655
+    }
+  ],
+  "notes": "按单款独立生成的高清透明原画沿连接件分层；offset 为完整原画坐标，pivot 为部件内连接点。未进行放大、锐化或程序重绘。现有轻微摆动可复用；大幅独立摆动需要补绘遮挡部分。"
+}

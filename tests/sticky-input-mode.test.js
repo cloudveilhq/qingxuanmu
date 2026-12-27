@@ -1,0 +1,22 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),vm=require('node:vm'),{EventEmitter}=require('node:events');
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+test('wake shortcut leaves passthrough before typing, requires native focus, and respects disabled bookmark clicks',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qingxuanmu-input-mode-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const app=new EventEmitter(),ipcMain=new EventEmitter(),theme=new EventEmitter(),handlers=new Map(),sent=[],errors=[],native=[],captures=[];let win,bookmark,canFocus=true,bookmarkClick=true;
+ app.getPath=()=>dir;ipcMain.handle=(name,fn)=>handlers.set(name,fn);
+ class Window extends EventEmitter{
+  constructor(options){super();assert.equal(options.webPreferences.backgroundThrottling,false,'settings occlusion must not pause bookmark recovery frames');win=this;this.visible=false;this.focused=false;this.webContents=new EventEmitter();Object.assign(this.webContents,{setWindowOpenHandler(){},send:(channel,value)=>{sent.push([channel,value]);if(channel==='note-passthrough-prepare')queueMicrotask(()=>ipcMain.emit(channel+'-done',{sender:this.webContents},{token:value.token,ok:true}));}});}
+  isDestroyed(){return false;}isFocused(){return this.focused;}isVisible(){return this.visible;}isMinimized(){return false;}isMaximized(){return false;}getBounds(){return {x:0,y:0,width:440,height:540};}
+  setSkipTaskbar(){}showInactive(){this.visible=true;}setAlwaysOnTop(...args){native.push(['top',...args]);}setVisibleOnAllWorkspaces(){}loadFile(){queueMicrotask(()=>this.emit('ready-to-show'));}show(){this.visible=true;}moveTop(){}focus(){this.focused=canFocus;}blur(){this.focused=false;}setIgnoreMouseEvents(value){native.push(['ignore',value]);}setFocusable(value){native.push(['focusable',value]);}destroy(){this.emit('closed');}
+ }
+ const overrides={'electron':{nativeTheme:theme,nativeImage:{}},'./bookmark-skins':{createSkinManager:()=>({current:{},audio:{}})},'./desktop-tags':{installDesktopTags:()=>({stop(){},action(){}})},'./note-bookmark':{createBookmark:()=>bookmark={compact:false,busy:false,idle:Promise.resolve(),cancel(){},expand:async()=>{const before=bookmark.compact;bookmark.compact=false;return before;},normalBounds:()=>win.getBounds(),start:()=>({accepted:true})}},'./bookmark-transition':{createTransition:()=>({})}};
+ for(const name of ['note-document-export','mindmap-export','note-png'])overrides['./'+name]={createExporter:()=>()=>{}};
+ const context={module:{exports:{}},require:name=>overrides[name]||(name.startsWith('.')?require('../src/'+name.slice(2)):require(name)),__dirname:path.join(__dirname,'../src'),setTimeout,clearTimeout,console};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/sticky-note.js'),'utf8'),context);
+ const service=context.module.exports.installStickyNote({app,BrowserWindow:Window,ipcMain,screen:{getPrimaryDisplay:()=>({workArea:{x:0,y:0,width:1920,height:1080}})},dialog:{showErrorBox:(...args)=>errors.push(args)},clipboard:{},focusReturn:{capture:()=>{captures.push('capture');return '123:456';},restore:value=>captures.push(value)},getWakeMethods:()=>({bookmarkClick})});
+ service.show();await settle();await service.togglePassthrough();assert(service.passthroughActive);assert(captures.includes('123:456'));assert.deepEqual(native.filter(c=>c[0]==='ignore').at(-1),['ignore',true]);
+ service.reportPassthroughError(Error('synthetic failure'));assert.equal(sent.at(-1)[0],'note-passthrough');assert.equal(sent.at(-1)[1].error,'synthetic failure');assert.equal(errors.length,0);
+ service.shortcutToggle();await settle();assert(!service.passthroughActive);assert.deepEqual(native.filter(c=>c[0]==='ignore').at(-1),['ignore',false]);assert.equal(sent.filter(c=>c[0]==='note-reveal').at(-1)[1].quickNote,true);assert(win.isFocused());
+ await service.togglePassthrough();canFocus=false;service.shortcutToggle();await settle();assert(!service.passthroughActive);assert.equal(sent.filter(c=>c[0]==='note-reveal').at(-1)[1].quickNote,false);assert(errors.some(e=>e[0]==='未获得键盘焦点'));
+ bookmark.compact=true;bookmarkClick=false;const drag=handlers.get('note-window-drag'),owner={sender:win.webContents};assert.equal((await drag(owner,'start','bookmark')).accepted,false);bookmarkClick=true;assert.equal((await drag(owner,'start','bookmark')).accepted,true);
+ win.destroy();
+});

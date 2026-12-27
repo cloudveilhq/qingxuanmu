@@ -1,0 +1,8 @@
+/* Keep layout space so the pinned canvas does not move when controls disappear. */
+body.note-passthrough .glass > :is(header,.main-toolbar,#properties,footer),
+body.note-passthrough > :not(.glass):not(#passthrough-notice),
+body.note-passthrough #canvas > :not(#world),
+body.note-passthrough :is(.selection-box,.shape-controls,.rotation-frame,.block-resize,.block-move,.font-corner,.mind-control,#hint,#closed-canvases,#guide-card,.preview-toast) { visibility: hidden !important; }
+body.note-passthrough .text-block.selected .rich-text { border-color: transparent; }
+#passthrough-notice { display: block; position: fixed; top: 8px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 16px); pointer-events: none; transition: opacity .2s; }
+#passthrough-notice[hidden] { display: none; }

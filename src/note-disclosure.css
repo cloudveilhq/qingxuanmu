@@ -1,0 +1,44 @@
+/* Entry placement only; surfaces, typography and icons use the existing styles. */
+header.titlebar #tabs,
+header.titlebar #board-new,
+header.titlebar #maximize,
+header.titlebar #close,
+header.titlebar #mini-controls { display: none !important; }
+header.titlebar { flex-wrap: nowrap; }
+header.titlebar .brand { display: flex !important; flex: 0 0 auto; min-width: 0; flex-wrap: nowrap; }
+header.titlebar .brand-name { white-space: nowrap; }
+header.titlebar .tabs-row { display: flex !important; flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; }
+header.titlebar #canvas-menu { display: inline-flex !important; flex: 0 1 auto; min-width: 0; width: auto; max-width: 100%; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+header.titlebar #canvas-menu svg { flex: none; }
+header.titlebar .window-actions #hide { display: inline-flex !important; }
+@media (max-width: 420px) {
+ header.titlebar .brand-name { display: none; }
+}
+.main-toolbar .island-zoom,
+.main-toolbar [data-tool=select],
+.main-toolbar #selection-menu,
+.main-toolbar #tools-more { display: none !important; }
+.main-toolbar.toolbar { flex-wrap: nowrap; }
+.main-toolbar .island-tools { max-width: 100%; min-width: 0; flex-wrap: nowrap; }
+.main-toolbar .tools { min-width: 0; flex-wrap: nowrap; }
+.main-toolbar #draw-menu { display: inline-flex !important; width: auto; gap: 3px; }
+.main-toolbar #draw-menu svg:last-child { width: 11px; }
+.main-toolbar #mindmap-create,
+.main-toolbar #opacity-entry { width: auto; white-space: nowrap; padding-inline: 6px; }
+.main-toolbar #opacity-entry { order: 10; }
+#draw-popover details > summary { cursor: pointer; padding: 8px; }
+#draw-popover [hidden] { display: none !important; }
+
+#properties { bottom: auto; transform: none; }
+#properties #multi-properties,
+#properties #empty-properties { display: none !important; }
+body #properties #property-content #text-toolbar:not([hidden]) { display: flex !important; }
+body #properties #property-content #text-toolbar > :is(.prop-mode,.split-props,.toolbar-en-font,.prop-text-align),
+body #properties #property-content #text-toolbar .font-field-group { display: none !important; }
+body #properties #property-content #text-toolbar > .unified-props { display: flex !important; }
+#properties #shape-properties > :is(#shape-label,#arrow-options,.shape-mode-controls,.shape-fill-controls,.shape-size-controls,.shape-param-controls) { display: none !important; }
+#properties #shape-properties { flex-wrap: nowrap; }
+#properties #shape-properties .prop-label { display: none; }
+#properties #properties-more { display: inline-flex !important; flex: none; }
+#property-popover #multi-properties { flex-wrap: wrap; width: 100%; }
+.glass > footer[hidden] { display: none !important; }

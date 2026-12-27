@@ -1,0 +1,17 @@
+body,#canvas{cursor:var(--cursor-default)}
+body:is([data-tool=arrow],[data-tool=rect],[data-tool=ellipse],[data-tool=polygon],[data-tool=polyline]) #canvas{cursor:var(--cursor-crosshair)}
+body[data-tool=select] .text-block,.text-block .rich-text[contenteditable=false],.block-move,.shape,.shape-corners{cursor:var(--cursor-move)}
+.text-block.editing .rich-text,.text-block .rich-text[contenteditable=true]{cursor:var(--cursor-text)}
+.block-resize{cursor:var(--cursor-ew-resize)}.font-corner[data-corner='0'],.font-corner[data-corner='2']{cursor:var(--cursor-nwse-resize)}.font-corner[data-corner='1'],.font-corner[data-corner='3']{cursor:var(--cursor-nesw-resize)}
+/* Resize buttons must override the generic clickable-control hand cursor. */
+.glass .text-block button.block-resize{cursor:var(--cursor-ew-resize)}
+.shape-handle{cursor:var(--cursor-crosshair)}
+:is(.glass,.popover,dialog) :is(button,summary,input[type=color],input[type=checkbox],input[type=radio],select),.font-option,.tab{cursor:var(--cursor-pointer)}
+:is(.glass,.popover,dialog) :is(input:not([type=color]):not([type=checkbox]):not([type=radio]),textarea){cursor:var(--cursor-text)}
+:is(.glass,.popover,dialog) :is(button,input,select):disabled{cursor:var(--cursor-not-allowed)}
+#canvas.pan-ready,#canvas.pan-ready *{cursor:var(--cursor-grab)}
+#canvas.panning,#canvas.panning *{cursor:var(--cursor-grabbing)!important}
+body.copy-drag #canvas,body.copy-drag #canvas *{cursor:var(--cursor-copy)!important}
+body.ui-busy #canvas,body.ui-busy #canvas *{cursor:var(--cursor-progress)!important}
+dialog[aria-busy=true],dialog[aria-busy=true] *{cursor:var(--cursor-wait)!important}
+body[data-tool=polygon].polygon-placement #canvas,body[data-tool=polygon].polygon-placement #canvas *{cursor:none!important}

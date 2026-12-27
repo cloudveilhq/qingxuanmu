@@ -1,0 +1,20 @@
+/* The same advanced controls live inside the existing complete property sheet. */
+.properties #text-properties{flex-wrap:nowrap}
+.properties #mind-properties{display:none}
+.properties .prop-text-align{display:flex;align-items:center;gap:3px;flex-shrink:0}
+#mind-properties[hidden],#mind-relations[hidden],#mind-properties label[hidden]{display:none}
+#mind-properties{width:100%;min-width:0;font:13px var(--ui-font)}
+#mind-properties .advanced-group{width:100%;padding-top:12px;margin-top:12px;border-top:1px solid var(--ui-border)}
+#mind-properties h4{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--ui-muted)}
+#mind-properties .property-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+#mind-properties label{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px;min-width:0;font-size:12px}
+#mind-properties input,#mind-properties select{height:29px;max-width:100%;border-radius:4px}
+#mind-properties input[type=number]{width:53px}#mind-properties input[type=color]{width:30px;min-width:30px;padding:3px}#mind-properties select{width:98px}
+#mind-properties button{height:29px;font:13px var(--ui-font);white-space:nowrap;border:1px solid var(--ui-border);padding:0 10px}
+#mind-properties [data-mixed=true]{border-style:dashed;border-color:var(--ui-muted)}
+#mind-properties #map-prop-arrange{width:100%;min-width:0;justify-content:center}
+#mind-properties #map-prop-arrange,#mind-properties label:has(#map-prop-visibility){grid-column:1/-1}
+.property-sheet .prop-text-align{display:flex;width:100%;align-items:center;gap:5px;padding-top:8px;border:0}
+.property-sheet .prop-text-align .prop-label{margin-right:auto}
+.property-sheet #multi-properties{display:flex;flex-wrap:wrap;width:100%;max-width:100%;gap:8px}
+.property-sheet #multi-properties[hidden]{display:none}.property-sheet #multi-properties .prop-key{display:flex;flex-basis:100%}

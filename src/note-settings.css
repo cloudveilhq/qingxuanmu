@@ -1,0 +1,51 @@
+/* Bordered actions share colour feedback; tool toggles keep their selected states. */
+
+:where(dialog,.property-sheet,#property-popover) button:not([aria-pressed]):not([data-tool]):not([data-align]):not([tabindex='-1']),.properties #properties-more{
+ background:var(--action-bg);border:1px solid var(--action-edge);color:var(--ui-text);
+ transition:background-color .12s,border-color .12s,color .12s;
+}
+:is(#shape-preview,#mind-apply,#png-export,#mind-export-save,#name-confirm){
+ --action-bg:var(--primary-bg);--action-hover:var(--primary-hover);--action-down:var(--primary-down);
+ --action-edge:var(--line2);--action-edge-hover:var(--line2);--action-edge-down:var(--line2);color:var(--on-acc);
+}
+:where(dialog,.property-sheet,#property-popover) button:not([aria-pressed]):not([data-tool]):not([data-align]):not([tabindex='-1']):enabled:hover,.properties #properties-more:enabled:hover{
+ background:var(--action-hover);border-color:var(--action-edge-hover);color:var(--t1);
+}
+:where(dialog,.property-sheet,#property-popover) button:not([aria-pressed]):not([data-tool]):not([data-align]):not([tabindex='-1']):enabled:active,.properties #properties-more:enabled:active{
+ background:var(--action-down);border-color:var(--action-edge-down);transition-duration:0s;
+}
+:where(dialog,.property-sheet,#property-popover) button:focus-visible,.properties #properties-more:focus-visible{outline:2px solid var(--ui-focus);outline-offset:1px}
+
+/* The same shape controls return to their original toolbar positions on dismissal. */
+.shape-type-label{display:none}
+#property-popover[data-persistent-shape]{width:min(440px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:18px;overflow:hidden}
+#property-popover[data-persistent-shape]:popover-open{display:flex;flex-direction:column}
+#property-popover[data-persistent-shape] h3{flex:none;font-size:16px;margin:0 0 14px}
+#property-popover[data-persistent-shape] #shape-properties{display:grid;gap:16px;width:100%;min-width:0;min-height:0;overflow-y:auto;scrollbar-width:thin}
+#property-popover[data-persistent-shape] #shape-label,#property-popover[data-persistent-shape] #arrow-options{display:none}
+#property-popover .shape-settings-group{display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}
+#property-popover .shape-settings-group[hidden]{display:none}
+.shape-settings-group legend{margin:0 0 6px;padding:0;font:13px var(--ui-font);color:var(--ui-muted)}
+#property-popover .shape-settings-group :is(.shape-stroke-controls,.shape-size-controls,.shape-param-controls){display:contents}
+#property-popover .shape-settings-group :is(.shape-stroke-controls,.shape-size-controls,.shape-param-controls)[hidden]{display:none}
+#property-popover .shape-settings-group :is(label:not(.shape-checkbox),.shape-mode-controls,.shape-fill-controls){display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px;min-width:0;margin:0;padding:0;border:0}
+#property-popover .shape-settings-group .shape-type-label{display:block;font-size:13px;color:var(--ui-muted)}
+#property-popover .shape-settings-group :is(input,select){height:29px;margin:0}
+#property-popover .shape-settings-group input[type=number],#property-popover .shape-settings-group select{width:100%;max-width:none}
+#property-popover .shape-settings-group input[type=color]{width:40px;min-width:40px;justify-self:end}
+#property-popover .shape-settings-group .shape-checkbox{display:flex;align-items:center;gap:8px;min-height:29px;white-space:nowrap}
+#property-popover .shape-settings-group .shape-checkbox input{height:16px}
+#property-popover .shape-settings-group .shape-fill-controls label{gap:8px}
+#property-popover .shape-settings-group label[hidden]{display:none}
+#property-popover{display:flex;flex-direction:column;overflow:hidden}#property-popover>h3,#property-popover>.settings-actions{flex:none}#property-popover>:not(h3):not(.settings-actions){min-height:0;overflow:auto;flex:1 1 auto}
+.settings-actions{display:flex;flex:none;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+#property-popover .settings-actions button{flex:0 0 auto;width:auto;min-width:80px;height:32px;margin:0;padding:0 14px;white-space:nowrap}
+body[data-tool='polygon'].polygon-placement #canvas,body[data-tool='polygon'].polygon-placement #canvas *{cursor:none!important}
+.line-origin-feedback{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:50001}
+.line-origin-ring,.line-origin-rim{stroke-opacity:1;opacity:0;pointer-events:none;transition:opacity .16s ease}
+.line-origin-ring{stroke-width:7}.line-origin-rim{stroke-width:9}
+.line-origin-cutout{opacity:0;transition:opacity 0s linear .16s}
+.line-origin-cutout.has-ring{opacity:1;transition-delay:0s}
+.line-origin-ring.is-snapped{stroke-opacity:1}
+@media(prefers-reduced-motion:reduce){.line-origin-ring,.line-origin-rim,.line-origin-cutout{transition:none}}
+@media(prefers-reduced-motion:reduce){:where(dialog,.property-sheet,#property-popover) button,.properties #properties-more{transition:none}}

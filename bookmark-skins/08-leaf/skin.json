@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "leaf-bookmark",
+  "name": "叶穗书签",
+  "canvas": {
+    "width": 809,
+    "height": 1942
+  },
+  "defaultDisplayHeightPx": 180,
+  "compositePreview": "preview.png",
+  "layers": [
+    {
+      "id": "top",
+      "parent": null,
+      "asset": "top.png",
+      "offsetX": 371,
+      "offsetY": 0,
+      "pivot": {
+        "x": 38,
+        "y": 0
+      },
+      "width": 216,
+      "height": 280
+    },
+    {
+      "id": "body",
+      "parent": "top",
+      "asset": "body.png",
+      "offsetX": 41,
+      "offsetY": 280,
+      "pivot": {
+        "x": 367,
+        "y": 0
+      },
+      "width": 631,
+      "height": 890
+    },
+    {
+      "id": "pendant",
+      "parent": "body",
+      "asset": "pendant.png",
+      "offsetX": 291,
+      "offsetY": 1170,
+      "pivot": {
+        "x": 127,
+        "y": 0
+      },
+      "width": 455,
+      "height": 772
+    }
+  ],
+  "notes": "按单款独立生成的高清透明原画沿连接件分层；offset 为完整原画坐标，pivot 为部件内连接点。未进行放大、锐化或程序重绘。现有轻微摆动可复用；大幅独立摆动需要补绘遮挡部分。"
+}

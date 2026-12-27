@@ -1,0 +1,25 @@
+require('./smoke-timeout.cjs').install();
+const {app,BrowserWindow,ipcMain,screen}=require('electron');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const output=process.env.ACHE_TEST_OUTPUT;if(!output)throw Error('isolated output required');const data=fs.mkdtempSync(path.join(output,'features-'));app.setPath('userData',data);
+const delay=ms=>new Promise(r=>setTimeout(r,ms));async function until(fn){for(let i=0;i<300;i++){if(await fn())return;await delay(20);}throw Error('features timed out');}
+app.on('window-all-closed',()=>{});
+app.whenReady().then(async()=>{let win;try{require('./interaction-fixture.cjs').install(ipcMain);
+ const service=require('../src/sticky-note').installStickyNote({app,BrowserWindow,ipcMain,screen});win=service.show();await require('./interaction-fixture.cjs').settle(win);const run=c=>win.webContents.executeJavaScript(c);await until(()=>run(`typeof ready!=='undefined'&&ready&&!locked`));win.setSize(900,850);await delay(300);
+await run(`blocks=[{id:'t',x:30,y:20,width:100,text:'文字换行测试'}];shapes=[{id:'a',type:'arrow',points:[{x:250,y:30},{x:400,y:80}],arrowStyle:'tapered',arrowSize:40},{id:'r',type:'rect',x:300,y:130,width:80,height:30},{id:'e',type:'ellipse',x:500,y:200,width:120,height:60}];renderAll();changed();selected=new Set(allItems().map(i=>i.id));updateControls();`);
+assert.equal(await run(`document.querySelector('button[data-tool="select"]')!==null`),true);
+assert.equal(await run(`document.querySelector('[data-item="a"] path:nth-child(2)').getAttribute('fill')`),'none');
+await run(`el('layout-tools').open=true;el('key-object').value='i:r';el('layout-action').value='top';el('apply-layout').click()`);assert.equal(await run('blocks[0].y'),130);assert.equal(await run(`shapes.find(s=>s.id==='r').y`),130);assert.equal(await run('shapes[2].y'),130);
+await run(`restoreHistory('undo')`);assert.equal(await run('blocks[0].y'),20);await run(`restoreHistory('redo')`);assert.equal(await run('blocks[0].y'),130);
+await run(`selected=new Set(['t','r','e']);updateControls();el('layout-action').value='horizontal';el('layout-action').dispatchEvent(new Event('change'));el('apply-layout').click()`);const gaps=await run(`(()=>{const b=model.units(allItems().filter(i=>selected.has(i.id)),bounds).map(u=>u.bounds).sort((a,b)=>a.x-b.x);return[b[1].x-b[0].x-b[0].width,b[2].x-b[1].x-b[1].width]})()`);assert.ok(Math.abs(gaps[0]-gaps[1])<1e-8);
+await run(`selected=new Set(['t','r']);groupSelection();el('layout-tools').open=false;document.querySelector('[data-selection="touch"]').click()`);
+const groupIds=await run(`model.marquee(allItems(),{x:30,y:130,width:5,height:5},selectionMode,bounds)`);assert.ok(groupIds.includes('t')&&groupIds.includes('r'));
+// Pointer-driven marquee selects a touched member's entire group, while containment rejects a partial group.
+for(const mode of ['touch','contain']){await run(`document.querySelector('[data-selection="${mode}"]').click();selected.clear();applyView()`);const coords=await run(`(()=>{const r=holders.get('t').getBoundingClientRect();return {a:{x:Math.round(r.left-6),y:Math.round(r.top+4)},b:{x:Math.round(r.left+18),y:Math.round(r.top+16)}}})()`);win.webContents.sendInputEvent({type:'mouseDown',button:'left',clickCount:1,...coords.a});win.webContents.sendInputEvent({type:'mouseMove',...coords.b});win.webContents.sendInputEvent({type:'mouseUp',button:'left',clickCount:1,...coords.b});await delay(40);assert.equal(await run('selected.size'),mode==='touch'?2:0);}
+// The fixed primary toolbar and property row retain their own height at every width.
+for(const width of [360,440,900,1400]){win.setBounds({x:40,y:40,width,height:850});await delay(250);await run(`selected=new Set(['t']);updateControls();`);const layout=await run(`(()=>{const toolbar=document.querySelector('.main-toolbar'),r=toolbar.getBoundingClientRect(),property=el('properties').getBoundingClientRect();return {inside:toolbar.scrollWidth<=toolbar.clientWidth,propertyBelow:property.top>=r.bottom,height:r.height}})()`);assert.ok(layout.inside);if(width>420)assert.ok(layout.propertyBelow);else assert.equal(await run("getComputedStyle(el('properties')).display"),'none');assert.ok(layout.height<=42);fs.writeFileSync(path.join(output,'toolbar-'+width+'.png'),(await win.webContents.capturePage()).toPNG());}
+await run('flush()');await service.prepareExit();service.cancelExit();await until(()=>run('!locked'));await delay(250);fs.writeFileSync(path.join(output,'features-preview.png'),(await win.webContents.capturePage()).toPNG());
+win.destroy();win=service.show();await until(()=>run(`typeof ready!=='undefined'&&ready&&!locked`));assert.equal(await run('shapes[0].arrowStyle'),'tapered');assert.equal(await run('blocks[0].groupId===shapes[1].groupId'),true);
+console.log('Features: arrows, selection modes, layout UI, key object, equal edge gaps, history, save/reopen PASS');win.destroy();app.exit(0);
+}catch(error){console.error(error);if(win&&!win.isDestroyed())fs.writeFileSync(path.join(output,'features-failure.png'),(await win.webContents.capturePage()).toPNG());app.exit(1);}});
+

@@ -1,0 +1,46 @@
+require('./smoke-timeout.cjs').install();
+const {app,BrowserWindow,ipcMain,screen}=require('electron');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const output=process.env.ACHE_TEST_OUTPUT;if(!output)throw Error('ACHE_TEST_OUTPUT required');
+const data=fs.mkdtempSync(path.join(output,'canvas-data-'));app.setPath('userData',data);
+const file=path.join(data,'sticky-note.json');fs.writeFileSync(file,JSON.stringify({text:'原来的想法\n继续保留',updatedAt:'2026-10-20'}));
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+app.on('window-all-closed',()=>{});
+async function until(fn){for(let i=0;i<300;i++){const value=await fn();if(value)return value;await delay(20);}throw Error('Canvas test timed out');}
+app.whenReady().then(async()=>{let win;
+ try{
+  const service=require('../src/sticky-note').installStickyNote({app,BrowserWindow,ipcMain,screen});
+  win=service.show();let run=code=>win.webContents.executeJavaScript(code);
+  await until(()=>run(`typeof ready!=='undefined'&&ready&&!locked`));await until(()=>win.isVisible());
+  await until(()=>run("document.body.classList.contains('opening')"));
+  await run("Promise.all(document.querySelector('.glass').getAnimations().map(a=>a.finished)).then(()=>document.fonts.ready).then(()=>true)");
+  assert.equal(await run(`blocks[0].text`),'原来的想法\n继续保留');
+  const point=await run(`(()=>{const r=canvas.getBoundingClientRect();return{x:Math.round(r.left+90),y:Math.round(r.top+160)}})()`);
+  win.webContents.sendInputEvent({type:'mouseDown',button:'left',clickCount:1,...point});win.webContents.sendInputEvent({type:'mouseUp',button:'left',clickCount:1,...point});
+  await delay(40);assert.equal(await run('blocks.length'),1);
+  win.webContents.sendInputEvent({type:'mouseDown',button:'left',clickCount:2,...point});win.webContents.sendInputEvent({type:'mouseUp',button:'left',clickCount:2,...point});
+  await until(()=>run('blocks.length===2&&document.activeElement.isContentEditable'));
+  win.webContents.insertText('任意位置的新想法');await until(()=>run(`blocks[1].text==='任意位置的新想法'`));
+  const position=await run('({...blocks[1]})');assert.equal(Math.round(position.x),90);assert.equal(Math.round(position.y),160);
+  await run('canvas.focus();flush()');let record=JSON.parse(fs.readFileSync(file,'utf8'));assert.equal(record.version,6);assert.equal(record.blocks.length,2);
+  assert.equal(JSON.parse(fs.readFileSync(file+'.before-canvas.bak','utf8')).text,'原来的想法\n继续保留');
+  win.webContents.sendInputEvent({type:'mouseDown',button:'right',clickCount:1,...point});
+  win.webContents.sendInputEvent({type:'mouseMove',x:point.x+40,y:point.y+30});
+  win.webContents.sendInputEvent({type:'mouseUp',button:'right',clickCount:1,x:point.x+40,y:point.y+30});
+  await until(()=>run('view.x===40&&view.y===30'));assert.equal(await run('blocks.length'),2);
+  await run(`view={x:-800,y:700,zoom:1};applyView();canvas.dispatchEvent(new WheelEvent('wheel',{deltaY:-180,ctrlKey:true,clientX:100,clientY:180,bubbles:true,cancelable:true}));`);
+  assert.ok(await run('view.zoom>1'));await run('flush()');const persisted=await run('snapshot()');
+  await run('saveAndHide()');await until(()=>run('NoteBookmark.compact&&!NoteBookmark.recovering'));assert.equal(win.getBounds().height,await run('NoteBookmarkSkins.current.size.height'));service.show();await until(()=>win.getBounds().height>200);assert.equal(await run('snapshot()'),persisted);
+  await until(()=>run('!NoteBookmark.compact&&!NoteBookmark.recovering&&!locked'));
+  await run(`document.querySelector('#home').click()`);await until(()=>run("el('home').getAttribute('aria-busy')==='false'"));assert(await run('NoteView.autoFit&&view.zoom>0'),'home fits content rather than forcing 100%');
+  await run(`world.querySelector('.rich-text').focus();input.textContent+='，已修改';input.dispatchEvent(new Event('input'));`);
+  const rename=fs.renameSync;fs.renameSync=(from,to)=>{if(to===file)throw Error('simulated disk failure');return rename(from,to);};
+  service.toggle();await until(()=>run(`status.parentElement.classList.contains('error')`));assert.equal(win.isVisible(),true);assert.equal(await run('locked'),false);fs.renameSync=rename;
+  await service.prepareExit();record=JSON.parse(fs.readFileSync(file,'utf8'));assert.ok(record.blocks[0].text.endsWith('已修改'));service.cancelExit();
+  await run('document.fonts.ready');await delay(300);fs.writeFileSync(path.join(output,'canvas-preview.png'),(await win.webContents.capturePage()).toPNG());
+  win.destroy();win=service.show();await until(()=>run(`typeof ready!=='undefined'&&ready`));assert.deepEqual(await run('blocks'),record.blocks);
+  await run(`blocks=[];world.replaceChildren();applyView();flush()`);assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).text,'');
+  const result={passed:true,legacyMigration:true,backupPreserved:true,clickToType:true,coordinateMapping:true,zoomAndViewPersistence:true,editExisting:true,saveFailureKeepsEditable:true,exitFlush:true,reload:true,clear:true};
+  fs.writeFileSync(path.join(output,'canvas-verification.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));app.quit();
+ }catch(error){console.error(error);if(win&&!win.isDestroyed()){console.error(await win.webContents.executeJavaScript(`JSON.stringify({blocks:blocks.length,focus:document.activeElement.tagName,canvas:canvas.getBoundingClientRect().toJSON(),locked,status:status.textContent})`));fs.writeFileSync(path.join(output,'canvas-failure.png'),(await win.webContents.capturePage()).toPNG());}app.exit(1);}
+});

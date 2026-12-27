@@ -1,0 +1,46 @@
+html,body{width:var(--card-width,320px);height:var(--card-height,280px);background:transparent!important}#desktop-card{position:absolute;inset:0;width:var(--card-width,320px);height:var(--card-height,280px);overflow:hidden;color:var(--t1);font-family:'Microsoft YaHei','Segoe UI',sans-serif}.card-pin{position:absolute;right:8px;top:6px;width:24px;height:24px;color:var(--t2);visibility:hidden}#desktop-card.is-pinned .card-pin{visibility:visible;color:var(--acc)}.card-heading{position:absolute;left:12px;top:0;right:40px;height:36px;display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0;color:var(--t1);opacity:1}.card-mark{width:8px;height:8px;border-radius:50%;background:var(--acc);color:transparent;font-size:0;flex:none}#card-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}#card-content{position:absolute;left:28px;top:var(--body-top,70px);width:var(--body-width,264px);height:var(--body-height,172px);overflow:hidden}#card-scale{position:absolute;left:0;top:0;transform-origin:0 0}#export-world{overflow:visible}
+
+/* Fixed content insets keep all original editable colours/fonts and artwork. */
+#desktop-card{--card-inset:28px;font-family:var(--ui-font);color:var(--ui-text)}
+
+.card-heading{left:12px;right:40px;top:0;height:36px;font-size:12px;letter-spacing:0;color:var(--t1)}
+.card-mark{width:8px;height:8px;border-radius:50%;background:var(--acc);font-size:0}
+#card-content{left:var(--card-inset);isolation:isolate;border-radius:var(--ui-radius)}
+#card-content::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:var(--ui-radius);background:transparent;pointer-events:none}
+#card-content .rich-text{text-shadow:var(--desktop-text-shadow)}
+
+/* The new frame follows the existing raster content geometry. */
+#desktop-card{border-radius:14px}
+#desktop-card::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:14px;border:1px solid var(--line2);background:var(--desktop-bg)}
+#desktop-card::after{content:none}
+#desktop-card[data-appearance=transparent]::before{background:var(--desktop-glass);backdrop-filter:blur(6px);border-color:var(--desktop-edge);border-radius:14px}
+#desktop-card[data-appearance=transparent] #card-content::before{background:transparent}
+#desktop-card[data-appearance=transparent] .card-heading{color:var(--white)}
+/* Native tags scroll a separate body image; frame, title and pin stay fixed. */
+body.card-capture-content #desktop-card{overflow:visible}
+body.card-capture-content #desktop-card::before,body.card-capture-content #desktop-card::after,body.card-capture-content .card-heading,body.card-capture-content .card-pin{display:none!important}
+body.card-capture-content #card-content{overflow:visible}
+body.card-capture-content #card-content::before{display:none}
+
+#desktop-card[data-appearance=transparent] .rich-text,#desktop-card[data-appearance=transparent] .export-text{color:var(--white);text-shadow:var(--desktop-text-shadow)}
+
+
+#desktop-card.is-compact-text #card-content::before{display:none}
+
+.card-heading{box-sizing:border-box;border-bottom:1px solid var(--line);font-family:var(--ui-font)}
+.card-heading{color:var(--desktop-title);z-index:1}
+
+
+#desktop-card[data-appearance=transparent] :is(.card-heading,.export-text > *, .export-text span){color:var(--white)!important;text-shadow:var(--desktop-text-shadow)!important}
+
+/* Round-2 skin geometry. Individual skin choice never follows app theme. */
+#desktop-card[data-skin]{--card-inset:16px;border-radius:14px;font-family:var(--ui-font);color:var(--tag-text);box-shadow:var(--tag-shadow)}
+#desktop-card[data-skin]::before{border:1px solid var(--tag-edge);border-radius:14px;background:var(--tag-bg);backdrop-filter:blur(var(--tag-blur));z-index:0}
+#desktop-card[data-skin]::after{content:'';position:absolute;inset:36px 0 0;pointer-events:none;background-image:var(--tag-pattern);background-size:120px 120px;border-radius:0 0 13px 13px;z-index:0}
+#desktop-card[data-skin] .card-heading{left:0;right:0;top:0;height:36px;padding:0 42px 0 14px;gap:8px;background:var(--tag-header);border-bottom:1px solid var(--tag-edge);color:var(--tag-title)!important;font:700 12px var(--ui-font);text-shadow:none!important}
+#desktop-card[data-skin] .card-mark{background:var(--tag-dot);width:8px;height:8px;flex:none}
+#desktop-card[data-skin] .card-pin{right:10px;top:6px;color:var(--tag-pin);z-index:2;visibility:visible}
+#desktop-card[data-skin].is-pinned .card-pin{color:var(--tag-dot)}
+#desktop-card[data-skin] #card-content{left:16px;z-index:1;border-radius:0}
+#desktop-card[data-skin] #card-content .export-text,#desktop-card[data-skin] #card-content .export-text>* ,#desktop-card[data-skin] #card-content .export-text span{color:var(--tag-text)!important;font-family:'Noto Serif CJK SC',serif!important;font-size:18px!important;line-height:1.7!important;text-shadow:var(--tag-text-shadow)!important}
+body.card-capture-content #desktop-card[data-skin]::before,body.card-capture-content #desktop-card[data-skin]::after{display:none!important}
